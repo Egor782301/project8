@@ -51,10 +51,13 @@ func TestAddGetDelete(t *testing.T) {
 	require.NoError(t, err)
 
 	// проверьте, что значения всех полей в полученном объекте совпадают со значениями полей в переменной parcel
-	require.Equal(t, parcel.Client, data.Client)
+	/*require.Equal(t, parcel.Client, data.Client)
 	require.Equal(t, parcel.Status, data.Status)
 	require.Equal(t, parcel.Address, data.Address)
-	require.Equal(t, parcel.CreatedAt, data.CreatedAt)
+	require.Equal(t, parcel.CreatedAt, data.CreatedAt)*/
+
+	parcel.Number = data.Number
+	require.Equal(t, parcel, data)
 
 	// delete
 	// удалите добавленную посылку, убедитесь в отсутствии ошибки
@@ -175,9 +178,7 @@ func TestGetByClient(t *testing.T) {
 		require.True(t, ok)
 
 		// убедитесь, что значения полей полученных посылок заполнены верно
-		require.Equal(t, parcel.Client, data.Client)
-		require.Equal(t, parcel.Status, data.Status)
-		require.Equal(t, parcel.Address, data.Address)
-		require.Equal(t, parcel.CreatedAt, data.CreatedAt)
+		parcel.Number = data.Number
+		require.Equal(t, parcel, data)
 	}
 }
